@@ -52,7 +52,7 @@ Orchestration → Step Functions automate the pipeline end-to-end.
 
 Clone the repository:
 
-git clone https://github.com/koustubh-badade/youtube-data-pipeline-aws.git
+git clone https://github.com/koustubh-badade/youtube-data-piepline-aws-s3-lambda-glue-athena-stepfunction
 
 Configure AWS CLI with your credentials:
 
