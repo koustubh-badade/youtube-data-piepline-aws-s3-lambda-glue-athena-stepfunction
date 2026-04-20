@@ -1,0 +1,68 @@
+{
+	"Version": "2012-10-17",
+	"Statement": [
+		{
+			"Sid": "InvokeLambda",
+			"Effect": "Allow",
+			"Action": [
+				"lambda:InvokeFunction"
+			],
+			"Resource": [
+				"arn:aws:lambda:ap-south-1:379395159701:function:*"
+			]
+		},
+		{
+			"Sid": "GlueAccess",
+			"Effect": "Allow",
+			"Action": [
+				"glue:StartJobRun",
+				"glue:GetJobRun",
+				"glue:GetJobRuns",
+				"glue:GetJob",
+				"glue:BatchStopJobRun"
+			],
+			"Resource": [
+				"arn:aws:glue:ap-south-1:379395159701:job/*"
+			]
+		},
+		{
+			"Sid": "SNSAccess",
+			"Effect": "Allow",
+			"Action": [
+				"sns:Publish"
+			],
+			"Resource": [
+				"arn:aws:sns:ap-south-1:379395159701:yt-data-pipeline-alerts-dev"
+			]
+		},
+		{
+			"Sid": "StepFunctionsXRay",
+			"Effect": "Allow",
+			"Action": [
+				"xray:PutTraceSegments",
+				"xray:PutTelemetryRecords",
+				"xray:GetSamplingRules",
+				"xray:GetSamplingTargets"
+			],
+			"Resource": "*"
+		},
+		{
+			"Sid": "CloudWatchLogs",
+			"Effect": "Allow",
+			"Action": [
+				"logs:CreateLogGroup",
+				"logs:CreateLogDelivery",
+				"logs:CreateLogStream",
+				"logs:PutLogEvents",
+				"logs:GetLogDelivery",
+				"logs:UpdateLogDelivery",
+				"logs:DeleteLogDelivery",
+				"logs:ListLogDeliveries",
+				"logs:PutResourcePolicy",
+				"logs:DescribeResourcePolicies",
+				"logs:DescribeLogGroups"
+			],
+			"Resource": "*"
+		}
+	]
+}
